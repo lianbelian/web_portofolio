@@ -2,344 +2,586 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pranaja Luthfi Belian — Neo Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Pranaja Luthfi Belian — Portfolio</title>
   
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: "#2563eb",
-            cardBg: "#ffffff",
-            appBg: "#f4f4f0"
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['Courier New', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   
-  <!-- Google Fonts & Link CSS -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
-
-  <!-- Penyesuaian Warna Khusus Dark Mode untuk Label & Teks -->
-  <style>
-    body.dark .bg-yellow-100 {
-      background-color: #332d16 !important;
-      color: #fde047 !important;
-    }
-    body.dark .dark-project-label-1 {
-      background-color: #3f3203 !important;
-      color: #fde047 !important;
-    }
-    body.dark .dark-project-label-2 {
-      background-color: #083344 !important;
-      color: #67e8f9 !important;
-    }
-    /* Memperbaiki warna hover tombol navigasi di Dark Mode */
-    body.dark #resume-nav-btn:hover {
-      background-color: #facc15 !important;
-      color: #000000 !important;
-    }
-    body.dark #work-nav-btn:hover {
-      background-color: #f472b6 !important;
-      color: #000000 !important;
-    }
-  </style>
 </head>
-<body class="bg-appBg text-gray-900 font-sans antialiased p-4 md:p-8 selection:bg-pink-400 selection:text-black relative">
+<body>
 
-  <!-- Header / Navbar Mini -->
-  <header class="max-w-6xl mx-auto flex justify-between items-center mb-8 pb-4 border-b-4 border-black relative z-50">
-    <div class="font-black text-xl flex items-center gap-3">
-      <div class="w-10 h-10 bg-yellow-400 border-2 border-black flex items-center justify-center font-black text-black shadow-[3px_3px_0px_rgba(0,0,0,1)] transform -rotate-6 hover:rotate-0 transition-transform">
-        L
+  <!-- ============================================================
+       BACKGROUND: TECH GRID + AMBIENT GLOW (NON-BLOCKING)
+       ============================================================ -->
+  <div class="bg-grid-wrapper" aria-hidden="true">
+    <div class="bg-grid-pattern"></div>
+    <div class="ambient-glow glow-royal"></div>
+    <div class="ambient-glow glow-orange"></div>
+    <div class="ambient-glow glow-sky"></div>
+  </div>
+
+  <!-- Sparkle Star Particle on Scrollbar Edge -->
+  <div id="scrollStarGlitter" class="scroll-star-glitter" aria-hidden="true">✦</div>
+
+  <!-- ============================================================
+       NAVBAR (Logo Baru LOGO.png + Orange Scroll Progress Bar)
+       ============================================================ -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="#home" class="nav-brand">
+        <!-- Brand Logo LOGO.png -->
+        <img src="assets/LOGO.png" alt="Logo Lian" class="nav-brand-logo" onerror="this.style.display='none';">
+        <span>yaannaajaa_</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#resume" class="nav-link">Resume</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#collab" class="nav-link">Collab</a></li>
+        </ul>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <a href="assets/CV_Lian.pdf" download class="btn-resume">Resume</a>
+        <!-- Mobile Liquid Glass Menu Trigger Button -->
+        <button id="mobileMenuBtn" class="btn-mobile-menu" aria-label="Toggle menu navigasi">☰</button>
       </div>
-      yaannaajaa_
-    </div>
-    
-    <div class="flex items-center gap-3">
-      <!-- Tombol Toggle Dark/Light Mode -->
-      <button id="dark-toggle" class="w-10 h-10 bg-yellow-300 border-2 border-black flex items-center justify-center text-lg cursor-pointer shadow-[3px_3px_0px_rgba(0,0,0,1)] active:translate-y-[2px] active:translate-x-[2px] active:shadow-[1px_1px_0px_rgba(0,0,0,1)] transition-all" title="Ganti Mode">
-        ☀️
-      </button>
-
-      <!-- Tombol Hamburger -->
-      <button id="menu-btn" class="w-10 h-10 bg-white border-2 border-black flex items-center justify-center font-black text-xl cursor-pointer hover:bg-yellow-400 shadow-[3px_3px_0px_rgba(0,0,0,1)] active:translate-y-[2px] active:translate-x-[2px] active:shadow-[1px_1px_0px_rgba(0,0,0,1)] transition-all">
-        ☰
-      </button>
     </div>
 
-    <!-- Dropdown Menu -->
-    <div id="dropdown-menu" class="hidden absolute top-16 right-0 w-48 bg-white border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] flex flex-col z-50 transform origin-top-right transition-transform">
-      <a href="#about" class="px-4 py-3 font-black text-sm uppercase border-b-4 border-black hover:bg-pink-400 hover:text-white transition-colors">About me</a>
-      <a href="#resume" class="px-4 py-3 font-black text-sm uppercase border-b-4 border-black hover:bg-yellow-400 transition-colors">Resume</a>
-      <a href="#work" class="px-4 py-3 font-black text-sm uppercase hover:bg-cyan-400 hover:text-white transition-colors">Work</a>
+    <!-- Orange Scroll Reading Progress Bar attached to the navbar bottom -->
+    <div class="nav-scroll-progress-track">
+      <div id="navScrollProgressBar" class="nav-scroll-progress-fill"></div>
+    </div>
+
+    <!-- Liquid Glass Refraction Mobile Dropdown -->
+    <div id="liquidGlassMenu" class="liquid-glass-dropdown">
+      <a href="#home" class="liquid-glass-link active">
+        <span>Home</span>
+        <span style="font-size:0.75rem;opacity:0.6;">01</span>
+      </a>
+      <a href="#about" class="liquid-glass-link">
+        <span>About</span>
+        <span style="font-size:0.75rem;opacity:0.6;">02</span>
+      </a>
+      <a href="#resume" class="liquid-glass-link">
+        <span>Resume</span>
+        <span style="font-size:0.75rem;opacity:0.6;">03</span>
+      </a>
+      <a href="#projects" class="liquid-glass-link">
+        <span>Projects</span>
+        <span style="font-size:0.75rem;opacity:0.6;">04</span>
+      </a>
+      <a href="#collab" class="liquid-glass-link" style="color:var(--orange);">
+        <span>Collab</span>
+        <span style="font-size:0.75rem;color:var(--orange);">✦</span>
+      </a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto space-y-8">
-    
-    <!-- Hero Section (Bento Grid dengan Parallax Tilt) -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <!-- ============================================================
+       HERO SECTION WITH 2 3D LANYARDS RIGHT BESIDE "PORTO FOLIO"
+       ============================================================ -->
+  <section id="home" class="section-hero reveal-section is-revealed">
+    <div class="hero-wrap">
       
-      <!-- Tags Card -->
-      <div class="parallax-card bg-yellow-400 border-4 border-black rounded-2xl p-6 flex flex-col justify-between relative min-h-[320px] shadow-[8px_8px_0px_rgba(0,0,0,1)] group overflow-hidden">
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#000 2px, transparent 2px); background-size: 16px 16px;"></div>
-        <div class="text-5xl text-black font-black mb-2 animate-bounce relative z-10">↘</div>
+      <!-- Top Badge -->
+      <div class="hero-top-badge">
+        <span class="pulse-indicator"></span>
+        <span>Pranaja Luthfi Belian · TRK Polines</span>
+      </div>
+
+      <!-- Main Row: "PORTO FOLIO" on Left & 2 Hanging Lanyards on Right (SIDE-BY-SIDE) -->
+      <div class="hero-title-lanyard-row">
         
-        <div class="flex flex-col items-center justify-center my-6 relative z-10 w-full">
-          <div class="w-[120%] overflow-hidden border-y-4 border-black bg-white py-2 mb-4 transform -rotate-3 group-hover:rotate-0 transition-transform duration-300 shadow-[0_4px_0px_rgba(0,0,0,1)]">
-             <div class="whitespace-nowrap animate-marquee flex gap-4 text-black font-black text-sm md:text-base tracking-widest">
-                <span>SEMARANG BOY ⚡</span>
-                <span>GAMER 🎮</span>
-                <span>BADMINTON PLAYER 🏸</span>
-                <span>TECH ENTHUSIAST 💻</span>
-             </div>
-          </div>
-          <h3 class="text-xl md:text-2xl font-black text-black tracking-tighter leading-none text-center bg-white px-4 py-2 border-4 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)]">
-            LIAN'S <span class="text-primary">PORTO</span>
-          </h3>
+        <!-- Left Title -->
+        <div class="hero-title-col">
+          <h1 class="hero-giant-title">PORTO<br>FOLIO</h1>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-2 text-[10px] sm:text-xs font-bold text-black relative z-10">
-          <span class="bg-pink-400 border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] px-3 py-1">#Semarang</span>
-          <span class="bg-green-400 border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] px-3 py-1">#Badminton</span>
-          <span class="bg-cyan-400 border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] px-3 py-1">#Gamer</span>
-          <span class="bg-white border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] px-3 py-1">#June5</span>
+        <!-- Right: 2 3D Hanging Lanyards RIGHT BESIDE THE TITLE -->
+        <div class="hero-lanyards-wrap">
+          
+          <!-- Lanyard 1 (profile 1 / profile2.png fallback) -->
+          <div id="lanyard1" class="lanyard-assembly lanyard-1" title="Tarik ke bawah lalu lepas!">
+            <div class="lanyard-strap strap-blue"></div>
+            <div class="lanyard-clip-group">
+              <div class="lanyard-black-buckle"></div>
+              <div class="lanyard-metal-ring"></div>
+              <div class="lanyard-metal-clasp"></div>
+            </div>
+            <div class="lanyard-badge-holder">
+              <div class="badge-slot-hole"></div>
+              <div class="badge-header-row">
+                <span>STUDENT ID</span>
+                <span>POLINES</span>
+              </div>
+              <div class="badge-photo-slot">
+                <img src="assets/profile2.png" alt="Lian Profile 1" onerror="this.onerror=null; this.src='assets/profile 1.jpeg'; this.onerror=function(){this.src='assets/profil.jpeg';};">
+              </div>
+              <div class="badge-person-name">PRANAJA LUTHFI B.</div>
+              <div class="badge-person-role">TEKNIK ELEKTRO - TRK</div>
+              <div class="badge-barcode-strip"></div>
+            </div>
+            <div class="lanyard-pull-hint">⇣ Tarik &amp; Lepas</div>
+          </div>
+
+          <!-- Lanyard 2 (profile 2 / profile3.png fallback) -->
+          <div id="lanyard2" class="lanyard-assembly lanyard-2" title="Tarik ke bawah lalu lepas!">
+            <div class="lanyard-strap strap-orange"></div>
+            <div class="lanyard-clip-group">
+              <div class="lanyard-black-buckle"></div>
+              <div class="lanyard-metal-ring"></div>
+              <div class="lanyard-metal-clasp"></div>
+            </div>
+            <div class="lanyard-badge-holder">
+              <div class="badge-slot-hole"></div>
+              <div class="badge-header-row">
+                <span>CREW PASS</span>
+                <span>UKM PCC</span>
+              </div>
+              <div class="badge-photo-slot">
+                <img src="assets/profile3.png" alt="Lian Profile 2" onerror="this.onerror=null; this.src='assets/profile 2.jpeg'; this.onerror=function(){this.src='assets/profil.jpeg';};">
+              </div>
+              <div class="badge-person-name">LIAN BELIAN</div>
+              <div class="badge-person-role">KADIV KRT &amp; DEV</div>
+              <div class="badge-barcode-strip"></div>
+            </div>
+            <div class="lanyard-pull-hint">⇣ Tarik &amp; Lepas</div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Description Text Below (Fluidly Auto-Adjusted for PC & Mobile) -->
+      <div class="hero-desc-container">
+        <p class="hero-desc">
+          Mahasiswa Teknologi Rekayasa Komputer di Politeknik Negeri Semarang. Antusias mendalami Fullstack Web Development, IoT &amp; Network Automation.
+        </p>
+
+        <!-- Quick Stats Row -->
+        <div class="hero-stats-row">
+          <div class="stat-box">
+            <span class="stat-number highlight-orange">4+</span>
+            <span class="stat-label">Featured Works</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number highlight-sky">6+</span>
+            <span class="stat-label">Core Techs</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number highlight-royal">2026</span>
+            <span class="stat-label">UKM PCC Head</span>
+          </div>
         </div>
       </div>
 
-      <!-- Blue Hero Card -->
-      <div class="parallax-card group bg-primary border-4 border-black rounded-2xl p-8 flex flex-col justify-between md:col-span-2 min-h-[22rem] md:min-h-[26rem] overflow-hidden relative shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-        <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(45deg, #000 0, #000 2px, transparent 2px, transparent 10px);"></div>
-        
-        <div class="absolute inset-y-0 right-0 w-full flex items-center z-0 pointer-events-none overflow-hidden opacity-20">
-          <div class="text-black text-stroke text-7xl md:text-8xl font-black whitespace-nowrap animate-marquee">
-            WEB • IOT • FULLSTACK • 
-          </div>
-        </div>
-
-        <h1 class="text-white text-6xl md:text-8xl font-extrabold tracking-tighter leading-none relative z-10 mb-6 drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">
-          <div class="animate-float-1 inline-block border-black">POR</div><br>
-          <div class="animate-float-2 inline-block border-black">TFO</div><br>
-          <div class="animate-float-3 inline-block border-black">LIO</div>
-        </h1>
-
-        <div class="relative z-20 flex items-center gap-4 mt-auto">
-          <div class="bg-white text-black border-4 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] px-4 py-1 text-4xl md:text-5xl font-black">
-            LIAN
-          </div>
-          <div class="w-12 h-12 bg-white border-4 border-black flex items-center justify-center animate-[spin_4s_linear_infinite] shadow-[4px_4px_0px_rgba(0,0,0,1)]">
-            <span class="text-black font-black text-2xl">✦</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Navigation Tabs -->
-    <div class="flex flex-wrap justify-between items-center border-b-4 border-black pb-4 mt-10 gap-4">
-      <div class="flex gap-4 font-bold text-sm">
-        <a href="#about" class="bg-black text-white px-4 py-2 border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,0.2)]">About me</a>
-        <a id="resume-nav-btn" href="#resume" class="bg-white text-black px-4 py-2 border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:bg-yellow-400 transition-colors">Resume</a>
-        <a id="work-nav-btn" href="#work" class="bg-white text-black px-4 py-2 border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,1)] hover:bg-pink-400 transition-colors">Work</a>
-      </div>
-      <a href="assets/CV_Lian.pdf" download class="bg-green-400 text-black px-5 py-2 font-black border-2 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all flex items-center gap-2">
-        See Resume ↓
-      </a>
     </div>
 
-    <!-- About Section Grid -->
-    <section id="about" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Photo Card -->
-      <div class="parallax-card bg-gray-100 border-4 border-black rounded-2xl p-6 relative overflow-hidden min-h-[300px] shadow-[8px_8px_0px_rgba(0,0,0,1)] group cursor-pointer">
-        <img src="assets/profil.jpeg" alt="Foto Profil Lian" class="absolute inset-0 w-full h-full object-cover filter grayscale contrast-125 opacity-75 mix-blend-multiply group-hover:filter-none group-hover:opacity-100 transition-all duration-500">
-        <div class="relative z-10 flex flex-col h-full justify-between pointer-events-none">
-          <div class="bg-white border-2 border-black w-max px-2 py-1 font-bold text-sm shadow-[2px_2px_0px_rgba(0,0,0,1)]">Hello,</div>
-          <div>
-             <h2 class="text-4xl md:text-5xl font-black leading-tight mt-2 text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] text-stroke">My name<br>is Lian</h2>
-             <p class="text-xs mt-4 max-w-[90%] bg-black text-white p-2 border-l-4 border-yellow-400 font-mono">
-               Mahasiswa Teknik Elektro Prodi Teknologi Rekayasa Komputer Polines. Yang hobi mengeksplorasi hal baru.
-             </p>
-          </div>
-        </div>
+    <!-- Tulisan Berjalan (Marquee) Mentok dari Ujung sampai Ujung (Full-Bleed 100vw) -->
+    <div class="hero-marquee-wrap-full">
+      <div class="hero-marquee-track">
+        <span class="marquee-badge">Fullstack Dev <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">IoT &amp; Robotics <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Semarang <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Badminton Player <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Tech Enthusiast <span class="marquee-dot"></span></span>
+        <!-- Duplication for infinite seamless loop -->
+        <span class="marquee-badge">Fullstack Dev <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">IoT &amp; Robotics <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Semarang <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Badminton Player <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Tech Enthusiast <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Fullstack Dev <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">IoT &amp; Robotics <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Semarang <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Badminton Player <span class="marquee-dot"></span></span>
+        <span class="marquee-badge">Tech Enthusiast <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION (BENTO GRID WITH SCROLL REVEAL)
+       ============================================================ -->
+  <section id="about" class="section-wrapper reveal-section">
+    <div class="content-container">
+      
+      <div class="section-header">
+        <div class="section-tag">01 · About</div>
+        <h2 class="section-heading-title">Mengenal Lebih <span class="highlight-orange">Dekat</span></h2>
       </div>
 
-      <div class="md:col-span-2 space-y-6">
-        <div class="parallax-card bg-cardBg border-4 border-black rounded-2xl p-6 relative shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-          <h3 class="font-black text-xl mb-4 flex justify-between items-center uppercase">
-            Introduction 
-            <span class="w-8 h-8 bg-pink-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)]">v</span>
-          </h3>
-          <div class="border-4 border-black p-5 bg-yellow-50 shadow-[4px_4px_0px_rgba(0,0,0,1)]">
-            <h4 class="font-black text-lg mb-2">HELLO, I'M LIAN!</h4>
-            <p class="text-sm font-medium text-gray-800 leading-relaxed">
-              Lahir pada tanggal 5 Juni, saya saat ini tinggal di Semarang dan aktif sebagai mahasiswa Teknik Elektro. Saya senang mengeksplorasi banyak hal baru, baik di dalam maupun di luar layar komputer. Untuk menyeimbangkan kesibukan sehari-hari, saya memiliki hobi bermain game serta rutin berolahraga seperti badminton. Saya percaya ide-ide kreatif sering kali muncul dari aktivitas sederhana di keseharian kita.
-            </p>
-          </div>
-        </div>
-
-        <div class="parallax-card bg-cardBg border-4 border-black rounded-2xl p-6 relative shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-          <h3 class="font-black text-xl mb-4 flex justify-between items-center uppercase">
-            Get In Touch 
-            <span class="w-8 h-8 bg-cyan-400 border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)]">v</span>
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <a href="mailto:lianbelian51@gmail.com" class="bg-red-500 border-4 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] rounded-xl p-4 text-white flex flex-col justify-between h-24 hover:translate-y-1 hover:translate-x-1 transition-all">
-              <span class="text-2xl">✉Gmail</span>
-              <span class="text-xs font-bold truncate">lianbelian51@gmail.com</span>
-            </a>
-            <a href="https://instagram.com/yaannaajaa_" target="_blank" class="bg-gradient-to-tr from-yellow-400 via-pink-400 to-purple-500 border-4 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] rounded-xl p-4 text-black flex flex-col justify-between h-24 hover:translate-y-1 hover:translate-x-1 transition-all">
-              <span class="text-2xl font-black">Ig</span>
-              <span class="text-xs font-bold truncate">@yaannaajaa_</span>
-            </a>
-            <a href="https://github.com/lianbelian" target="_blank" class="bg-white border-4 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] rounded-xl p-4 text-black flex flex-col justify-between h-24 hover:translate-y-1 hover:translate-x-1 transition-all">
-              <span class="text-2xl font-black">Github</span>
-              <span class="text-xs font-bold truncate">github.com/lianbelian</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resume / Experience Section -->
-    <section id="resume" class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
-      <div class="parallax-card bg-cardBg border-4 border-black rounded-2xl p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-        <h3 class="font-black text-xl mb-6 uppercase border-b-4 border-black pb-2">Experience</h3>
-        <div class="space-y-6 relative border-l-4 border-black ml-3 pl-6">
-          <div class="relative">
-            <span class="absolute -left-[37px] top-1 w-6 h-6 bg-primary border-4 border-black rounded-none shadow-[2px_2px_0px_rgba(0,0,0,1)]"></span>
-            <span class="bg-black text-white text-[10px] font-black px-3 py-1 uppercase inline-block mb-2 shadow-[2px_2px_0px_rgba(0,0,0,0.3)]">2026</span>
-            <h4 class="font-black text-base">KEPALA DIVISI KRT</h4>
-            <p class="text-xs font-bold text-gray-600 bg-yellow-100 p-1 mt-1 border-l-2 border-black inline-block">UKM PCC</p>
-          </div>
-          <div class="relative">
-             <span class="absolute -left-[37px] top-1 w-6 h-6 bg-pink-400 border-4 border-black rounded-none shadow-[2px_2px_0px_rgba(0,0,0,1)]"></span>
-             <span class="bg-black text-white text-[10px] font-black px-3 py-1 uppercase inline-block mb-2 shadow-[2px_2px_0px_rgba(0,0,0,0.3)]">2026</span>
-             <h4 class="font-black text-base">SIE ACARA (REGENERASI)</h4>
-             <p class="text-xs font-bold text-gray-600 bg-yellow-100 p-1 mt-1 border-l-2 border-black inline-block">UKM PCC</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="parallax-card bg-cardBg border-4 border-black rounded-2xl p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-        <h3 class="font-black text-xl mb-4 uppercase border-b-4 border-black pb-2">Expertise</h3>
-        <p class="text-xs font-mono font-bold bg-gray-100 p-2 border-2 border-black mb-6">React, Node.js, Express, MongoDB, Supabase, MySQL, Python, MicroPython, Figma, Tableau.</p>
-        <h4 class="font-black text-sm mb-3 uppercase">Hard Skills</h4>
-        <div class="bg-white border-4 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] p-4 flex flex-wrap gap-3 mb-6">
-           <div class="w-10 h-10 bg-yellow-400 text-black border-2 border-black font-black text-sm flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)]">JS</div>
-           <div class="w-10 h-10 bg-blue-500 text-white border-2 border-black font-black text-sm flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)]">Py</div>
-           <div class="w-10 h-10 bg-green-500 text-white border-2 border-black font-black text-sm flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)]">DB</div>
-           <div class="w-10 h-10 bg-pink-400 text-white border-2 border-black font-black text-sm flex items-center justify-center shadow-[2px_2px_0px_rgba(0,0,0,1)]">Fg</div>
-        </div>
-      </div>
-
-      <div class="parallax-card bg-cardBg border-4 border-black rounded-2xl p-6 shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-        <h3 class="font-black text-xl mb-4 uppercase border-b-4 border-black pb-2">Education</h3>
-        <div class="space-y-4">
-          <div class="bg-primary text-white border-4 border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] p-5">
-            <span class="bg-white text-black text-[10px] font-black px-2 py-1 border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] mb-3 inline-block uppercase">2025 - Sekarang</span>
-            <h4 class="font-black text-base uppercase">Politeknik Negeri Semarang</h4>
-            <p class="text-xs font-bold mt-2 bg-black text-white p-1 inline-block">Teknik Elektro</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Work / Projects Section -->
-    <section id="work" class="pt-8 pb-16">
-      <h3 class="font-black text-4xl mb-8 uppercase text-center md:text-left drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] text-stroke">SELECTED PROJECTS</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="about-bento-grid">
         
-        <div class="parallax-card bg-white border-4 border-black rounded-2xl p-5 shadow-[8px_8px_0px_rgba(0,0,0,1)] group">
-          <div class="bg-gray-200 border-4 border-black rounded-xl h-48 mb-4 overflow-hidden relative shadow-inner">
-             <img src="assets/project.jpeg" alt="JadwalKRT" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-300">
+        <!-- Photo Column -->
+        <div class="glass-panel bento-photo-col reveal-child">
+          <img src="assets/profil.jpeg" alt="Lian Belian">
+          <div class="bento-photo-content">
+            <div class="section-tag" style="margin-bottom:6px;">Lian Belian</div>
+            <h3 style="font-size:1.35rem;font-weight:800;color:#fff;">Pranaja Luthfi Belian</h3>
           </div>
-          <h4 class="font-black text-xl uppercase bg-yellow-300 dark-project-label-1 inline-block px-2 border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] mb-2">JadwalKRT Dashboard</h4>
-          <p class="text-sm font-medium text-gray-800 mt-2">Sistem penjadwalan full-stack terintegrasi dengan Supabase dan Telegram Bot API.</p>
         </div>
 
-        <div class="parallax-card bg-white border-4 border-black rounded-2xl p-5 shadow-[8px_8px_0px_rgba(0,0,0,1)] group">
-          <div class="bg-gray-200 border-4 border-black rounded-xl h-48 mb-4 overflow-hidden relative shadow-inner">
-             <img src="assets/project2.jpeg" alt="LY Chatbot" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-300">
+        <!-- Quote Card -->
+        <div class="glass-panel bento-quote-card reveal-child">
+          <div class="bento-quote-text">
+            "Mengeksplorasi hal baru di dunia teknologi dan menciptakan solusi yang efisien, baik di bidang web maupun IoT."
           </div>
-          <h4 class="font-black text-xl uppercase bg-cyan-300 dark-project-label-2 inline-block px-2 border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] mb-2">Daily Monitoring Web</h4>
-          <p class="text-sm font-medium text-gray-800 mt-2">Web Daily Monitoring yang memiliki banyak fungsi mulai dari pencatatan keungan sampai pencatatan agenda dan tugas yang sudah terhubung ke Telegram sebagai aplikasi notifikasi.</p>
+          <p class="bento-paragraph">
+            Lahir pada 5 Juni dan berdomisili di Semarang. Saat ini menempuh studi sarjana terapan Teknologi Rekayasa Komputer di Politeknik Negeri Semarang. Memiliki ketertarikan mendalam dalam merancang sistem terintegrasi, bot otomatisasi, monitoring device, serta transmisi data jaringan.
+          </p>
+        </div>
+
+        <!-- Contact Options -->
+        <div class="glass-panel bento-contact-card reveal-child">
+          <div class="card-title-bar" style="margin-bottom:0;">Hubungi Saya</div>
+          <div class="contact-row-list">
+            <a href="mailto:lianbelian51@gmail.com" class="contact-btn-item">
+              <span>Email</span>
+              <span style="font-size:0.75rem;color:var(--skyblue);">lianbelian51@gmail.com →</span>
+            </a>
+            <a href="https://instagram.com/yaannaajaa_" target="_blank" rel="noopener" class="contact-btn-item">
+              <span>Instagram</span>
+              <span style="font-size:0.75rem;color:var(--orange);">@yaannaajaa_ →</span>
+            </a>
+            <a href="https://github.com/lianbelian" target="_blank" rel="noopener" class="contact-btn-item">
+              <span>GitHub</span>
+              <span style="font-size:0.75rem;color:var(--skyblue);">lianbelian →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Info Column -->
+        <div class="glass-panel bento-info-card reveal-child">
+          <div class="info-item-row">
+            <span class="info-key">Lokasi</span>
+            <span class="info-val">Semarang, Indonesia</span>
+          </div>
+          <div class="info-item-row">
+            <span class="info-key">Aktivitas</span>
+            <span class="info-val">Badminton &amp; Gaming</span>
+          </div>
+          <div class="info-item-row">
+            <span class="info-key">Organisasi</span>
+            <span class="info-val">UKM PCC Polines</span>
+          </div>
         </div>
 
       </div>
-    </section>
-  </main>
 
-  <!-- Script untuk Menu Hamburger, Dark Mode & Parallax Tilt Effect -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const menuBtn = document.getElementById('menu-btn');
-      const dropdownMenu = document.getElementById('dropdown-menu');
-      const darkToggle = document.getElementById('dark-toggle');
-      const body = document.body;
+    </div>
+  </section>
 
-      if (localStorage.getItem('theme') === 'dark') {
-        body.classList.add('dark');
-        darkToggle.textContent = '🌙';
-      }
+  <!-- ============================================================
+       RESUME & EXPERIENCE SECTION (WITH SCROLL REVEAL)
+       ============================================================ -->
+  <section id="resume" class="section-wrapper reveal-section">
+    <div class="content-container">
 
-      darkToggle.addEventListener('click', () => {
-        body.classList.toggle('dark');
-        if (body.classList.contains('dark')) {
-          localStorage.setItem('theme', 'dark');
-          darkToggle.textContent = '🌙';
-        } else {
-          localStorage.setItem('theme', 'light');
-          darkToggle.textContent = '☀️';
-        }
-      });
+      <div class="section-header">
+        <div class="section-tag">02 · Resume</div>
+        <h2 class="section-heading-title">Pengalaman &amp; <span class="highlight-sky">Keahlian</span></h2>
+      </div>
 
-      menuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        dropdownMenu.classList.toggle('hidden');
-      });
+      <div class="resume-3col-grid">
 
-      document.addEventListener('click', (e) => {
-        if (!menuBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
-          dropdownMenu.classList.add('hidden');
-        }
-      });
+        <!-- Column 1: Experience -->
+        <div class="glass-panel resume-col-card reveal-child">
+          <div class="card-title-bar">Pengalaman Organisasi</div>
+          <div class="timeline-list">
+            
+            <div class="timeline-node">
+              <div class="timeline-year">2026 — Sekarang</div>
+              <div class="timeline-role">Kepala Divisi KRT</div>
+              <div class="timeline-org">UKM PCC · Politeknik Negeri Semarang</div>
+            </div>
 
-      const cards = document.querySelectorAll('.parallax-card');
+            <div class="timeline-node">
+              <div class="timeline-year">2026</div>
+              <div class="timeline-role">Sie Danus Konsum Techomfest</div>
+              <div class="timeline-org">UKM PCC · Politeknik Negeri Semarang</div>
+            </div>
 
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left; 
-          const y = e.clientY - rect.top;  
+            <div class="timeline-node">
+              <div class="timeline-year">2026</div>
+              <div class="timeline-role">Sie Acara (Regenerasi)</div>
+              <div class="timeline-org">UKM PCC · Politeknik Negeri Semarang</div>
+            </div>
 
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
+            <div class="timeline-node">
+              <div class="timeline-year">2024</div>
+              <div class="timeline-role">KorLAB</div>
+              <div class="timeline-org">DISTRICT · 2024</div>
+            </div>
 
-          const rotateX = -((y - centerY) / centerY) * 10;
-          const rotateY = ((x - centerX) / centerX) * 10;
+          </div>
+        </div>
 
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        });
+        <!-- Column 2: Tech Skills -->
+        <div class="glass-panel resume-col-card reveal-child">
+          <div class="card-title-bar">Keahlian Teknis</div>
+          <div class="skill-box-matrix">
+            <span class="tech-chip">JavaScript</span>
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">Node.js</span>
+            <span class="tech-chip">Express</span>
+            <span class="tech-chip">Supabase</span>
+            <span class="tech-chip">MongoDB</span>
+            <span class="tech-chip">MySQL</span>
+            <span class="tech-chip">MicroPython</span>
+            <span class="tech-chip">WebRTC</span>
+            <span class="tech-chip">WebSocket</span>
+            <span class="tech-chip">Figma</span>
+          </div>
+        </div>
 
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-          card.style.transition = 'transform 0.5s ease-out';
-        });
+        <!-- Column 3: Education (Polines + AL-Irsyad Tengaran) -->
+        <div class="glass-panel resume-col-card reveal-child">
+          <div class="card-title-bar">Pendidikan Formal</div>
 
-        card.addEventListener('mouseenter', () => {
-          card.style.transition = 'none'; 
-        });
-      });
-    });
-  </script>
+          <!-- Polines -->
+          <div class="edu-block">
+            <div class="edu-time">2025 — Sekarang</div>
+            <div class="edu-school-name">Politeknik Negeri Semarang</div>
+            <div class="edu-detail">D4 Teknologi Rekayasa Komputer · Teknik Elektro</div>
+          </div>
+
+          <!-- AL-Irsyad Tengaran -->
+          <div class="edu-block">
+            <div class="edu-time" style="color:var(--orange);">2019 — 2025</div>
+            <div class="edu-school-name">AL - Irsyad Tengaran Salatiga</div>
+            <div class="edu-detail">Pendidikan Menengah · Salatiga, Jawa Tengah</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJECTS SECTION (3D COVERFLOW SLIDER WITH SCROLL REVEAL)
+       ============================================================ -->
+  <section id="projects" class="section-wrapper reveal-section">
+    <div class="content-container">
+
+      <div class="section-header" style="text-align:center;">
+        <div class="section-tag">03 · Projects</div>
+        <h2 class="section-heading-title">Proyek <span class="highlight-orange">Unggulan</span></h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:8px;">
+          Geser atau gunakan tombol navigasi untuk melihat proyek
+        </p>
+      </div>
+
+      <!-- Carousel Viewport -->
+      <div class="carousel-viewport-container" id="projectCarousel">
+        <div class="carousel-stage" id="carouselStage">
+
+          <!-- Slide 1: JadwalKRT -->
+          <div class="project-slide" data-index="0">
+            <div class="slide-image-wrapper">
+              <div class="slide-badge-row">
+                <span class="slide-tag tag-blue">Web App</span>
+                <span class="slide-tag tag-orange">Supabase</span>
+              </div>
+              <img src="assets/project.jpeg" alt="JadwalKRT Dashboard">
+            </div>
+            <div class="slide-info-panel">
+              <h3 class="slide-title">JadwalKRT Dashboard</h3>
+              <p class="slide-desc">
+                Sistem dashboard penjadwalan full-stack terintegrasi dengan Supabase real-time database dan Telegram Bot API untuk notifikasi otomatis agenda divisi.
+              </p>
+              <div class="slide-tech-chips">
+                <span class="slide-chip">React</span>
+                <span class="slide-chip">Supabase</span>
+                <span class="slide-chip">Telegram API</span>
+                <span class="slide-chip">Node.js</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Daily Monitoring -->
+          <div class="project-slide" data-index="1">
+            <div class="slide-image-wrapper">
+              <div class="slide-badge-row">
+                <span class="slide-tag tag-blue">Monitoring</span>
+                <span class="slide-tag tag-orange">Fullstack</span>
+              </div>
+              <img src="assets/project2.jpeg" alt="Daily Monitoring Web">
+            </div>
+            <div class="slide-info-panel">
+              <h3 class="slide-title">Daily Monitoring Web</h3>
+              <p class="slide-desc">
+                Aplikasi web monitoring harian multifungsi untuk pencatatan keuangan, manajemen agenda dan tugas terhubung langsung ke Telegram sebagai kanal notifikasi.
+              </p>
+              <div class="slide-tech-chips">
+                <span class="slide-chip">Node.js</span>
+                <span class="slide-chip">MongoDB</span>
+                <span class="slide-chip">Express</span>
+                <span class="slide-chip">Telegram Bot</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: AeroDrop -->
+          <div class="project-slide" data-index="2">
+            <div class="slide-image-wrapper">
+              <div class="slide-badge-row">
+                <span class="slide-tag tag-blue">Multi-Device</span>
+                <span class="slide-tag tag-orange">Instant Transfer</span>
+              </div>
+              <img src="assets/project3.png" alt="AeroDrop Web Platform">
+            </div>
+            <div class="slide-info-panel">
+              <h3 class="slide-title">AeroDrop</h3>
+              <p class="slide-desc">
+                Web platform transmisi data instan antar multi-device. Pengguna dapat mengirim file atau teks secara cepat melalui scan QR code atau input ID sesi tanpa perlu instalasi aplikasi tambahan.
+              </p>
+              <div class="slide-tech-chips">
+                <span class="slide-chip">WebRTC</span>
+                <span class="slide-chip">WebSocket</span>
+                <span class="slide-chip">QR Code Session</span>
+                <span class="slide-chip">P2P File Transfer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: LATCHI -->
+          <div class="project-slide" data-index="3">
+            <div class="slide-image-wrapper">
+              <div class="slide-badge-row">
+                <span class="slide-tag tag-blue">Device Monitor</span>
+                <span class="slide-tag tag-orange">Remote Screen</span>
+              </div>
+              <img src="assets/project4.png" alt="LATCHI Monitoring Platform">
+            </div>
+            <div class="slide-info-panel">
+              <h3 class="slide-title">LATCHI</h3>
+              <p class="slide-desc">
+                Web monitoring dan remote session untuk perangkat mobile maupun PC. Dilengkapi sistem room session berbasis kode QR, pemantauan status koneksi server, dan indikator aktivitas perangkat real-time.
+              </p>
+              <div class="slide-tech-chips">
+                <span class="slide-chip">WebSocket</span>
+                <span class="slide-chip">Room Session</span>
+                <span class="slide-chip">Screen Sharing</span>
+                <span class="slide-chip">Real-time Telemetry</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="carousel-controls-bar">
+          <button id="prevSlideBtn" class="btn-carousel-arrow" aria-label="Slide sebelumnya">‹</button>
+          <div class="carousel-dots-group" id="carouselDots">
+            <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
+            <button class="carousel-dot" data-index="3" aria-label="Slide 4"></button>
+          </div>
+          <button id="nextSlideBtn" class="btn-carousel-arrow" aria-label="Slide selanjutnya">›</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINAL FULLSCREEN COLLABORATION OVERLAY LAYER (#collab)
+       ============================================================ -->
+  <section id="collab" class="section-collab-layer reveal-section">
+    <div class="collab-full-card">
+      
+      <div class="collab-header-block">
+        <div class="section-tag">04 · Collaboration</div>
+        <h2 class="section-heading-title">Mari Mulai Kerja <span class="highlight-orange">Sama</span></h2>
+        <p class="collab-subtitle">
+          Punya ide project menarik, butuh pengembangan web, integrasi IoT, atau ingin berdiskusi? Isi detail di bawah dan mari diskusikan bersama!
+        </p>
+      </div>
+
+      <form id="collabForm" onsubmit="event.preventDefault();">
+        <div class="collab-form-grid">
+          
+          <!-- Nama -->
+          <div class="form-field-wrap">
+            <label for="collabName" class="form-label">Nama Kamu / Instansi *</label>
+            <input type="text" id="collabName" class="form-input" placeholder="Misal: Alex / PT Teknologi Kreatif" required>
+          </div>
+
+          <!-- Asal / Domisili -->
+          <div class="form-field-wrap">
+            <label for="collabOrigin" class="form-label">Asal Daerah / Kota *</label>
+            <input type="text" id="collabOrigin" class="form-input" placeholder="Misal: Semarang / Jakarta" required>
+          </div>
+
+          <!-- Kontak -->
+          <div class="form-field-wrap">
+            <label for="collabContact" class="form-label">Kontak (Email / WhatsApp) *</label>
+            <input type="text" id="collabContact" class="form-input" placeholder="alex@gmail.com / 08123456789" required>
+          </div>
+
+          <!-- Kategori Project -->
+          <div class="form-field-wrap">
+            <label for="collabType" class="form-label">Tipe Project *</label>
+            <select id="collabType" class="form-select" required>
+              <option value="" disabled selected>Pilih Kategori Project</option>
+              <option value="Fullstack Web App">Fullstack Web Application</option>
+              <option value="IoT & Hardware Monitoring">IoT System &amp; Hardware Monitoring</option>
+              <option value="Multi-Device Data Transmission">Data Transmission / Networking</option>
+              <option value="UI/UX & Frontend Design">UI/UX &amp; Modern Frontend</option>
+              <option value="Lainnya">Lainnya / Kolaborasi Bebas</option>
+            </select>
+          </div>
+
+          <!-- Tentang Project & Detail -->
+          <div class="form-field-wrap form-group-full">
+            <label for="collabDetail" class="form-label">Tentang Project &amp; Rencana Kerja Sama *</label>
+            <textarea id="collabDetail" class="form-textarea" placeholder="Ceritakan gambaran project, fitur yang diinginkan, timeline, atau hal yang ingin kamu capai..." required></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" id="collabSubmitBtn" class="btn-submit-collab">
+          <span>Kirim Pesan Kerja Sama</span>
+          <span>→</span>
+        </button>
+
+        <!-- Success notification banner -->
+        <div id="collabSuccess" class="form-success-banner">
+          Pesan berhasil terkirim! Terima kasih, saya akan segera menghubungi kamu kembali.
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Pranaja Luthfi Belian</div>
+      <p class="footer-text">
+        Teknologi Rekayasa Komputer · Politeknik Negeri Semarang
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
 </body>
 </html>
